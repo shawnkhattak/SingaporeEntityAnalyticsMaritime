@@ -2,6 +2,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "test:terminal": "node --test tests/terminal.test.mjs",
+    "preview:site": "vite preview --config vite.config.demo.ts",
+    "build:site": "tsc -b && vite build --config vite.config.demo.ts",
     "preview": "vite preview"
   },
   "dependencies": {

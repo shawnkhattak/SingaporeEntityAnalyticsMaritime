@@ -10,7 +10,7 @@
   <a href="docs/README.md">Documentation</a>
 </p>
 
-SEAM maps vessels around Singapore and connects each ship to available ownership records, sanctions alerts and maritime news.
+SEAM helps analysts screen vessels around Singapore. Select a ship to check its identity, reported position, detention history and sanctions records side by side.
 
 ```mermaid
 mindmap
@@ -32,13 +32,21 @@ mindmap
       Weekly brief
 ```
 
-## Explore the map
+## Screen a vessel
 
-The demo uses a fixed snapshot. Search **Vessels** for IMO `9872901` to find **LNGSHIPS MANHATTAN**. Check its speed and position timestamp, then open **Ports** to see nearby facilities. Proximity alone cannot confirm a port call.
+The terminal uses a fixed snapshot. In the repository build, type `9872901 PSC` to open the detention records for that IMO. Press `/` to focus the command bar and `↑` or `↓` to move through the queue.
 
-| Vessels on the map | Vessels in database | Source observations | Port locations |
-| ---: | ---: | ---: | ---: |
-| 1,132 | 4,792 | 307,250 | 468 |
+| Command | View |
+| --- | --- |
+| `DES` | Vessel identifiers and particulars |
+| `PSC` | Port state control detentions and designation records |
+| `AIS` | Reported position, speed, heading and timestamp |
+| `OWN` | Available company links |
+| `RAW` | Source comparison and JSON |
+
+**IMO batch** accepts up to 100 unique numbers and exports CSV or JSON. Invalid, ambiguous and missing identifiers stay visible. A detention alone does not establish a sanctions designation. “No link” means the snapshot has no linked record.
+
+The repository contains an older sample of 1,132 vessels. The hosted snapshot can differ. Check the observation date and verify current lists before acting.
 
 ## How the data flows
 
@@ -60,13 +68,17 @@ To verify a flag in the database-backed app, open its [evidence record](docs/evi
 
 ## Run locally
 
-From the repository root, serve the bundled demo with Python 3. No API keys are required.
+Use Node.js 22.12 or newer. The static build reads the bundled sample without API keys.
 
 ```sh
-python3 -m http.server 8080 --bind 127.0.0.1 --directory demo
+cd frontend
+npm ci
+npm run test:terminal
+npm run build:site
+npm run preview:site
 ```
 
-Open [127.0.0.1:8080](http://127.0.0.1:8080/) in a desktop browser. Press `Ctrl+C` to stop.
+Open the local URL printed by Vite. The terminal opens at `/`, the full map at `/map` and a vessel at `/v/9872901?tab=psc`. Serve `frontend/dist/site` with a fallback to `index.html` for deep links. The older `demo/` directory is a separate archived build.
 
 <details>
 <summary>Development setup with Docker Compose</summary>

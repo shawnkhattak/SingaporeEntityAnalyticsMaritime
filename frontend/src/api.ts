@@ -1,3 +1,4 @@
+export const DEMO_MODE = false;
 import type {
   DevState,
   DevVesselBrowseRow,

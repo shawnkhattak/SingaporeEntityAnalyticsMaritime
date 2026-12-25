@@ -173,6 +173,7 @@ export function VesselDetailInspector({ id }: { id: number }) {
 
   const footer = (
     <div className="vessel-action-bar">
+      {latest && v.imo && <a href={"/v/"+v.imo} rel="external" className="btn sm">Terminal</a>}
       <Button variant="primary" size="sm" leadingIcon={<RefreshCw size={12} />} onClick={refreshAll}>
         Refresh vessel data
       </Button>

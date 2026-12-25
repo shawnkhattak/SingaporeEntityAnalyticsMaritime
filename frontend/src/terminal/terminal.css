@@ -1,0 +1,662 @@
+.terminal {
+  --line: #cfd4dc;
+  --ink: #111827;
+  --muted: #4b5563;
+  --blue: #1d4ed8;
+  --paper: #f4f5f7;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #e6e8ec;
+  color: var(--ink);
+  font:
+    12px/1.38 Inter,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.terminal * {
+  box-sizing: border-box;
+  letter-spacing: normal;
+}
+.terminal :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #bec8d3;
+  border-radius: 2px;
+  min-width: 0;
+}
+.terminal :is(button, a, select) {
+  cursor: pointer;
+}
+.terminal :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.terminal :is(button, a, h2, .t-tools, .t-bar) > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.terminal button:hover,
+.terminal button[aria-pressed="true"] {
+  color: var(--blue);
+  background: #edf4ff;
+  border-color: #88a8cf;
+}
+.terminal :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.terminal a {
+  color: #16569b;
+  text-decoration: none;
+}
+.terminal a:hover {
+  text-decoration: underline;
+}
+.terminal .amber {
+  color: #a14a05;
+}
+.terminal .red {
+  color: #b91c1c;
+}
+.terminal .green {
+  color: #047857;
+}
+.terminal
+  :is(
+    header,
+    nav,
+    footer,
+    .t-tools,
+    .t-actions,
+    .t-strip,
+    .t-bar,
+    h2,
+    .t-verdict,
+    .t-queue-foot,
+    .t-warning
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.terminal header {
+  background: #172f47;
+  color: white;
+  height: 42px;
+  padding: 0 11px;
+  gap: 13px;
+  font: 12px var(--mono);
+}
+.t-logo,
+.terminal header a,
+.terminal header form,
+.t-toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.terminal .t-logo {
+  font:
+    750 16px Inter,
+    sans-serif;
+  letter-spacing: 1.4px;
+}
+.t-logo img {
+  width: 26px;
+}
+.terminal header form {
+  background: #0c2236;
+  border: 1px solid #546f88;
+  padding: 0 0 0 8px;
+  height: 28px;
+  flex: 0 1 300px;
+  min-width: 170px;
+}
+.terminal header form label {
+  color: #9fcaef;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.terminal header input {
+  background: transparent;
+  color: white;
+  border: 0;
+  flex: 1;
+  height: 100%;
+  font-size: 12px;
+}
+.terminal header input::placeholder {
+  color: #b9c9d9;
+}
+.terminal header button {
+  background: #294864;
+  border-color: #536c82;
+}
+.terminal header strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terminal header span {
+  color: #dce8f1;
+  border-left: 1px solid #557087;
+  padding-left: 11px;
+  white-space: nowrap;
+}
+.terminal header a {
+  margin-left: auto;
+  white-space: nowrap;
+  color: white;
+}
+.terminal nav,
+.terminal .t-strip,
+.terminal footer {
+  background: var(--paper);
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.terminal nav > button {
+  font: 600 11px var(--mono);
+}
+.terminal nav > button span {
+  font:
+    500 11px Inter,
+    sans-serif;
+}
+.t-actions,
+.t-match,
+.terminal footer a[href="/news"] {
+  margin-left: auto;
+}
+.terminal .t-strip {
+  background: white;
+  gap: 6px 15px;
+  font: 11px var(--mono);
+  padding: 7px 10px;
+}
+.terminal .t-strip span + span {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.terminal .t-strip b {
+  text-transform: uppercase;
+}
+.t-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(280px, 24vw, 405px) minmax(0, 1fr) clamp(265px, 24vw, 470px);
+  padding: 5px;
+  gap: 5px;
+}
+.t-grid > aside,
+.t-grid main section,
+.terminal dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  min-width: 0;
+  box-shadow: none;
+}
+.t-grid > aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.t-grid main {
+  overflow: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.t-grid main section {
+  flex: none;
+  overflow: hidden;
+}
+.terminal h2,
+.terminal .t-bar {
+  margin: 0;
+  background: linear-gradient(#f7f9fb, #e9edf1);
+  font: 700 11px var(--mono);
+  color: #193a57;
+  text-transform: uppercase;
+  min-height: 29px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.terminal h2 span:before {
+  content: "›";
+  color: #74879b;
+  margin-right: 7px;
+}
+.terminal h2 span {
+  color: #172331;
+}
+.terminal h2 small,
+.terminal h2 button,
+.terminal .t-bar select,
+.t-queue-foot span,
+.terminal .t-warning button {
+  margin-left: auto;
+}
+.terminal h2 small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.terminal h2 button,
+.terminal .t-bar select,
+.terminal .t-warning button {
+  height: 21px;
+  font:
+    500 11px Inter,
+    sans-serif;
+}
+.terminal .t-tools,
+.terminal .t-queue-foot,
+.terminal .t-verdict,
+.terminal .t-warning {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.terminal .t-queue-foot {
+  background: var(--paper);
+  font: 10px var(--mono);
+  border-top: 1px solid var(--line);
+}
+.terminal .t-tools input {
+  flex: 1;
+  height: 25px;
+  padding: 0 5px;
+}
+.terminal .t-tools svg {
+  color: var(--muted);
+}
+.terminal .t-warning {
+  background: #fff6e7;
+  color: #994607;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.terminal .t-verdict {
+  font: 11px var(--mono);
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+}
+.terminal .t-verdict strong + strong {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.t-list,
+.table-wrap {
+  overflow: auto;
+}
+.t-list,
+.t-geo {
+  flex: 1;
+  min-height: 0;
+}
+.terminal table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  font: 11px/1.4 var(--mono);
+  white-space: nowrap;
+}
+.terminal th,
+.terminal td {
+  height: 25px;
+  border: 0;
+  border-bottom: 1px solid #e3e7ec;
+  padding: 3px 7px;
+}
+.terminal th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-transform: uppercase;
+  background: var(--paper);
+  color: #41546a;
+  font:
+    600 10px Inter,
+    sans-serif;
+}
+.terminal th button,
+.terminal td button,
+.terminal button.clip {
+  background: none;
+  border: 0;
+  height: auto;
+  padding: 0;
+  display: inline-flex;
+  font: inherit;
+  text-transform: inherit;
+}
+.terminal th button svg,
+.terminal .clip svg {
+  width: 11px;
+  height: 11px;
+}
+.terminal td a svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: middle;
+  width: 10px;
+}
+.terminal td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 95px;
+}
+.terminal .t-list table {
+  table-layout: fixed;
+}
+.terminal .t-list :is(th, td) {
+  padding: 3px 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.terminal .t-list :is(th, td):first-child {
+  width: 62px;
+}
+.terminal .t-list :is(th, td):nth-child(3) {
+  width: 71px;
+}
+.terminal .t-list :is(th, td):nth-child(4) {
+  width: 42px;
+}
+.terminal .t-list td button {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+}
+.terminal .t-list tr:has(button) {
+  cursor: pointer;
+}
+.terminal .t-list tr:hover {
+  background: #f0f6fa;
+}
+.terminal tr.selected td {
+  background: #e5efff;
+  border-block: 1px solid #9ab9e4;
+  font-weight: 650;
+}
+.terminal tr.selected td:first-child {
+  border-left: 3px solid var(--blue);
+  padding-left: 2px;
+}
+.terminal dl.t-fields {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 15px;
+  padding: 5px 9px;
+}
+.terminal .t-fields > div {
+  display: grid;
+  grid-template-columns: minmax(78px, 34%) 1fr;
+  align-items: center;
+  min-height: 23px;
+  gap: 4px;
+  border-bottom: 1px solid #eef1f5;
+}
+.terminal .t-fields dt {
+  color: var(--muted);
+  font:
+    11px Inter,
+    sans-serif;
+}
+.terminal .t-fields dd {
+  margin: 0;
+  font: 500 11.5px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.terminal button.clip {
+  padding: 3px;
+  vertical-align: middle;
+  color: #406485;
+  margin-left: 4px;
+}
+.terminal p {
+  padding: 7px 9px;
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.terminal pre {
+  font: 11px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 9px;
+}
+.t-geo {
+  position: relative;
+  background: #d5e1e7;
+  min-height: 140px;
+}
+.t-map {
+  position: absolute;
+  inset: 0;
+}
+.terminal .target-pin {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #204e75;
+  border-radius: 50%;
+  background: #fff9;
+}
+.target-pin i {
+  position: absolute;
+  inset: 2px;
+  background: #103e6b;
+  clip-path: polygon(50% 0, 93% 98%, 50% 76%, 7% 98%);
+}
+.target-pin b,
+.coord,
+.map-msg {
+  position: absolute;
+  white-space: nowrap;
+  font: 600 10px var(--mono);
+  background: #fffffff2;
+  padding: 3px 5px;
+  border: 1px solid #a5bac7;
+}
+.target-pin b {
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.coord {
+  left: 7px;
+  top: 8px;
+}
+.map-msg {
+  bottom: 8px;
+  left: 7px;
+}
+.zooms {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: grid;
+}
+.terminal .zooms button {
+  width: 25px;
+  padding: 0;
+}
+.terminal .t-locator dl {
+  display: block;
+  padding-bottom: 9px;
+}
+.terminal .t-locator dd {
+  font-size: 11px;
+}
+.terminal footer {
+  border-top: 1px solid var(--line);
+  font: 10.5px var(--mono);
+  gap: 13px;
+}
+.terminal dialog {
+  padding: 0;
+  width: min(440px, 94vw);
+  color: var(--ink);
+  margin: auto;
+}
+.terminal dialog::backdrop {
+  background: #10294269;
+}
+.terminal dialog p {
+  font-size: 13px;
+  padding: 11px 15px;
+}
+.terminal textarea {
+  display: block;
+  width: calc(100% - 30px);
+  margin: 0 15px;
+  padding: 7px;
+  height: 130px;
+  font: 12px var(--mono);
+}
+.terminal .run {
+  margin: 12px 15px;
+  background: #193f61;
+  color: white;
+}
+.t-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #182f46;
+  color: white;
+  padding: 9px 12px;
+  z-index: 10;
+}
+@media (max-width: 1150px) {
+  .terminal header span,
+  .terminal nav > button span {
+    display: none;
+  }
+  .t-grid {
+    grid-template-columns: 260px minmax(0, 1fr) 242px;
+  }
+  .terminal .t-list table,
+  .terminal .t-fields dd {
+    font-size: 10.5px;
+  }
+  .terminal .t-strip {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .terminal .t-strip span + span {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 960px) {
+  .terminal {
+    overflow: auto;
+    display: block;
+  }
+  .terminal header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+  }
+  .terminal header form {
+    flex: 1;
+    min-width: 176px;
+  }
+  .terminal header strong {
+    order: 2;
+    width: 100%;
+  }
+  .terminal nav,
+  .t-actions {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .terminal .t-strip span + span {
+    padding-left: 0;
+    border: 0;
+  }
+  .t-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .t-grid main {
+    order: 1;
+    overflow: visible;
+  }
+  .t-queue {
+    order: 2;
+    height: 300px;
+  }
+  .t-locator {
+    order: 3;
+    height: 540px;
+  }
+  .terminal dl.t-fields {
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  }
+  .terminal footer {
+    font-size: 10px;
+  }
+}
+@media print {
+  body,
+  #root,
+  .terminal,
+  .t-grid,
+  .t-grid main,
+  .t-grid main section,
+  .table-wrap {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    background: white;
+  }
+  .terminal .t-grid aside,
+  .terminal nav,
+  .terminal header form,
+  .terminal header a,
+  .terminal button,
+  .terminal .t-toast {
+    display: none !important;
+  }
+  .terminal header {
+    background: white;
+    color: black;
+  }
+  .terminal td,
+  .terminal th {
+    font-size: 9px;
+    white-space: normal;
+  }
+  .terminal section {
+    break-inside: avoid;
+  }
+}

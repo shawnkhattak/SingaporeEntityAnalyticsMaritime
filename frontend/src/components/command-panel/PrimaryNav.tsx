@@ -37,6 +37,7 @@ export function PrimaryNav() {
   const { isCollapsed } = usePanelState();
   return (
     <nav aria-label="Primary navigation" className={`primary-nav ${isCollapsed ? "collapsed" : ""}`} data-tour="primary-nav">
+      <a className="nav" href="/terminal" rel="external" title="Screening terminal" aria-label="Screening terminal"><Database />{!isCollapsed && <span>Terminal</span>}</a>
       {MAIN_NAV.map((item) => (
         <NavRow key={item.href} item={item} isActive={item.matches(route)} collapsed={isCollapsed} />
       ))}

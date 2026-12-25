@@ -163,7 +163,7 @@ export function getVessel(vesselId: number): Promise<VesselDetail> {
   });
 }
 
-export function getVesselObservations() { return Promise.resolve([] as VesselObservation[]); }
+export function getVesselObservations(_vesselId?: number) { return Promise.resolve([] as VesselObservation[]); }
 export function getVesselEvents(vesselId: number) {
   const v = vessels.find(v => v.vessel_id === vesselId);
   const bakedEvents = (DEMO_PORT_EVENTS as unknown as VesselEvent[]).filter(event => event.vessel_id === vesselId);

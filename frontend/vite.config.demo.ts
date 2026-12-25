@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
-  base: "./",
+  base: "/",
   resolve: {
     alias: {
       "./api": resolve(__dirname, "src/api-demo.ts"),
@@ -16,7 +16,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: resolve(__dirname, "../demo"),
+    outDir: resolve(__dirname, "dist/site"),
     emptyOutDir: true,
     cssCodeSplit: false,
     rollupOptions: {
