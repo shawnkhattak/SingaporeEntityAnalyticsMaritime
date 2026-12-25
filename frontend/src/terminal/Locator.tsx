@@ -90,9 +90,10 @@ export function Locator({ row, rows, choose }: { row: Row; rows: Row[]; choose: 
     map.current = m;
     const resize = new ResizeObserver(() => m.resize());
     resize.observe(box.current!);
+    m.once("load", () => setState((current) => (current === "Loading basemap…" ? "" : current)));
     m.on("error", () => setState("Basemap unavailable"));
     m.on("sourcedata", (e) => {
-      if (e.sourceId === "base" && e.tile && e.sourceDataType === "content") setState("");
+      if (e.sourceId === "base" && e.tile && e.tile.state === "loaded") setState("");
     });
     m.on("style.load", () => {
       m.addSource("traffic", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -121,7 +122,11 @@ export function Locator({ row, rows, choose }: { row: Row; rows: Row[]; choose: 
     const el = document.createElement("div");
     el.className = "target-pin";
     const arrow = document.createElement("i");
-    arrow.style.transform = "rotate(" + (v.heading_degrees ?? 0) + "deg)";
+    if (v.heading_degrees == null || v.heading_degrees < 0 || v.heading_degrees >= 360) {
+      arrow.style.clipPath = "circle(35%)";
+    } else {
+      arrow.style.transform = "rotate(" + v.heading_degrees + "deg)";
+    }
     const label = document.createElement("b");
     label.textContent = v.name;
     el.append(arrow, label);

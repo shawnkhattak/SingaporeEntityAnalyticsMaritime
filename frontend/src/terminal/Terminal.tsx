@@ -275,6 +275,7 @@ function Desk({ rows }: { rows: Row[] }) {
   }, [row]);
   useEffect(() => {
     center.current?.scrollTo(0, 0);
+    if (window.matchMedia("(max-width:960px)").matches) center.current?.closest(".terminal")?.scrollTo(0, 0);
   }, [row, tab]);
   useEffect(() => {
     const tr = document.querySelector<HTMLElement>(".terminal tr.selected");
@@ -370,11 +371,11 @@ function Desk({ rows }: { rows: Row[] }) {
             <Plus />
             IMO batch
           </button>
-          <button onClick={() => save("csv")}>
+          <button disabled={!list && !row} onClick={() => save("csv")}>
             <Download />
             {list ? "Batch " : ""}CSV
           </button>
-          <button onClick={() => save("json")}>
+          <button disabled={!list && !row} onClick={() => save("json")}>
             <FileJson />
             {list ? "Batch " : ""}JSON
           </button>

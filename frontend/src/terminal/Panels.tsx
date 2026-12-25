@@ -4,6 +4,15 @@ import type { VesselDetail, VesselObservation } from "../types";
 import { countryName } from "../labels";
 import { utc, type Row } from "./screening";
 
+const topicNames: Record<string, string> = {
+  "mare.detained": "Detention record",
+  "mare.shadow": "Shadow fleet watchlist",
+  "reg.warn": "Regulatory warning",
+  sanction: "Sanctions record",
+  "export.control.linked": "Export control link",
+  poi: "Person of interest",
+  debarment: "Debarment",
+};
 const num = (n?: number | null, s = "") => (n != null && n > 0 ? n.toLocaleString("en-US") + s : "—");
 export function field(k: string, v: ReactNode, copy?: (s: string) => void) {
   return (
@@ -55,7 +64,7 @@ export function Panels({
         {field("IMO", v.imo, copy)}
         {field("MMSI", v.mmsi, copy)}
         {field("Call sign", v.call_sign, copy)}
-        {field("Type", source?.type?.join(", ") || r.type)}
+        {field("Type", source?.type?.length === 1 ? source.type[0] : r.type)}
         {field("Built · AIS", num(v.year_built).replace(",", ""))}
         {field("Gross tonnage", num(v.gross_tonnage))}
         {field("Deadweight", num(v.deadweight, " t"))}
@@ -143,7 +152,7 @@ export function Panels({
           >
             {p.name} <ExternalLink size={10} />
           </a>{" "}
-          · {p.topics.join(" · ")}
+          · {p.topics.map((x) => topicNames[x] || x).join(" · ")}
         </p>
       ))}
     </section>
