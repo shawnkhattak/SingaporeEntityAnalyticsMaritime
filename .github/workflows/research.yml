@@ -1,0 +1,23 @@
+name: Research framework
+on:
+  push:
+    paths: ['backend/app/research/**', 'backend/app/tests/test_research.py', '.github/workflows/research.yml']
+  pull_request:
+    paths: ['backend/app/research/**', 'backend/app/tests/test_research.py', '.github/workflows/research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linkage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify research contracts
+        working-directory: backend
+        run: python -m unittest -v app.tests.test_research

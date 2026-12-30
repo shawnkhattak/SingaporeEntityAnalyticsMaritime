@@ -1,74 +1,97 @@
 <p align="center">
-  <img src="frontend/public/seam-mark-animated.svg" width="72" height="72" alt="SEAM logo" />
+  <img src="frontend/public/seam-mark-animated.svg" width="64" height="64" alt="SEAM logo" />
 </p>
 
-<h1 align="center">SEAM</h1>
-<p align="center"><strong>Singapore Entity Analytics Maritime</strong></p>
-<p align="center">
-  <a href="https://www.seamproject.org/"><strong>Open desktop demo</strong></a> ·
-  <a href="#run-locally">Run locally</a> ·
-  <a href="docs/README.md">Documentation</a>
-</p>
+# SEAM
 
-SEAM helps analysts screen vessels around Singapore. Select a ship to check its identity, reported position, detention history and sanctions records side by side.
+**Singapore Entity Analytics Maritime**
+A research framework for linking vessel observations in the Singapore Strait to maritime regulatory records.
 
-```mermaid
-mindmap
-  root((SEAM))
-    Vessels
-      Position and speed
-      IMO and MMSI
-    Companies
-      Owners and operators
-      Related vessels
-    Ports
-      Terminals
-      Distance to ship
-    Risk
-      Sanctions and detentions
-      Identity conflicts
-    News
-      Maritime reporting
-      Weekly brief
-```
+[Methods](docs/research-methods.md) · [Development plan](docs/research-plan.md) · [Python implementation](backend/app/research) · [Documentation](docs/README.md)
 
-## Screen a vessel
+## Research question
 
-The terminal uses a fixed snapshot. In the repository build, type `9872901 PSC` to open the detention records for that IMO. Press `/` to focus the command bar and `↑` or `↓` to move through the queue.
+How often can a vessel position be linked to a regulatory profile by a unique, valid ship identifier? How often do the available identifiers disagree?
 
-| Command | View |
-| --- | --- |
-| `DES` | Vessel identifiers and particulars |
-| `PSC` | Port state control detentions and designation records |
-| `AIS` | Reported position, speed, heading and timestamp |
-| `OWN` | Available company links |
-| `RAW` | Source comparison and JSON |
+A vessel may change its name or radio identifier. A regulatory profile may also describe a historical event. SEAM examines identity and event dates separately so that a researcher can inspect the evidence behind each link.
 
-**IMO batch** accepts up to 100 unique numbers and exports CSV or JSON. Invalid, ambiguous and missing identifiers stay visible. A detention alone does not establish a sanctions designation. “No link” means the snapshot has no linked record.
+## Data and method
 
-The repository contains an older sample of 1,132 vessels. The hosted snapshot can differ. Check the observation date and verify current lists before acting.
-
-## How the data flows
+The existing backend stores observations from Singapore’s [OCEANS-X](https://oceans-x.mpa.gov.sg/) and [OpenSanctions](https://www.opensanctions.org/). The research module reads a local export and reconstructs the evidence available at a specified cutoff.
 
 ```mermaid
 flowchart TD
-    A["MPA OCEANS-X"] -->|Vessel data| D["Python · FastAPI"]
-    B["OpenSanctions"] -->|Watchlists| D
-    C["RSS.app"] -->|News| D
-    D <--> E[("PostgreSQL · PostGIS")]
-    D -->|Linked records| F["React · TypeScript · MapLibre"]
-    F --> G["Map and vessel profiles"]
-    F --> H["Risk and sanctions"]
-    F --> I["News and weekly brief"]
+    A[("OCEANS-X")] --> B[/"Position observations"/]
+    C[("OpenSanctions")] --> D[/"Maritime profiles"/]
+    B --> E["Check sources and timestamps"]
+    D --> E
+    E --> F["Select records available at cutoff"]
+    F --> G["Compare vessel identifiers"]
+    G --> H["Observation-level results"]
+    G --> I["Coverage and exclusions"]
+    classDef source fill:#d4e1f3,stroke:#526077,color:#18283d
+    classDef method fill:#eef2f7,stroke:#526077,color:#18283d
+    classDef result fill:#dcebe6,stroke:#4e7167,color:#16362d
+    class A,C source
+    class B,D,E,F,G method
+    class H,I result
+    linkStyle default stroke:#526077
 ```
 
-SEAM screens vessels against OpenSanctions by IMO number first, then MMSI, then names and aliases. [Risk rules](docs/risk-flags.md) determine which matches to flag. AI only summarizes news.
+The unit of analysis is **one position observation**. A ship observed ten times contributes ten observations. Reported proportions describe the sample of positions, not the proportion of distinct ships.
 
-To verify a flag in the database-backed app, open its [evidence record](docs/evidence-model.md) and check the source and timestamp. The public demo uses sample evidence for some records.
+## How a link is classified
 
-## Run locally
+An IMO number identifies a ship. An MMSI identifies a radio station and can be reassigned. SEAM checks the IMO checksum and treats agreement on MMSI alone as a candidate for review.
 
-Use Node.js 22.12 or newer. The static build reads the bundled sample without API keys.
+```mermaid
+flowchart TD
+    A["Position observation"] --> B{"Usable identifier?"}
+    B -->|No| C["Insufficient information"]
+    B -->|Yes| D{"Vessel profiles available?"}
+    D -->|No| E["No comparison set"]
+    D -->|Yes| F{"Shared IMO or MMSI?"}
+    F -->|No| G["No link in sample"]
+    F -->|Yes| H{"Contradictory identifiers?"}
+    H -->|Yes| I["Conflict"]
+    H -->|No| J{"One matching valid IMO profile?"}
+    J -->|Yes| K["Exact IMO link"]
+    J -->|No| L["Possible link"]
+    classDef question fill:#d4e1f3,stroke:#526077,color:#18283d
+    classDef neutral fill:#eef2f7,stroke:#526077,color:#18283d
+    classDef review fill:#f6e7d3,stroke:#86664b,color:#422e1b
+    classDef exact fill:#dcebe6,stroke:#4e7167,color:#16362d
+    class B,D,F,H,J question
+    class A,C,E,G neutral
+    class I,L review
+    class K exact
+    linkStyle default stroke:#526077
+```
+
+A profile can contain both a port state control detention and a sanctions topic. The report retains each category, the basis for the link and the reported period. A detention alone provides no evidence of a sanctions designation.
+
+## Reproduce the method
+
+Python 3.12 or later is sufficient for the research module. The tests use synthetic observations and run offline.
+
+```sh
+cd backend
+python3 -m unittest -v app.tests.test_research
+python3 -m app.research --help
+```
+
+The [research protocol](docs/research-methods.md) explains how to export stored observations, run a study and interpret the output. The [application architecture](docs/architecture.md) covers FastAPI, PostgreSQL/PostGIS and the separate React interface.
+
+## Limits of inference
+
+The existing importer saves selected matches. An unmatched observation may reflect incomplete source coverage. These data cannot establish screening accuracy, current legal status or the prevalence of sanctions in the Singapore Strait. See the [validation plan](docs/research-plan.md) for the evidence required to evaluate those questions.
+
+The existing web demo uses a separate historical snapshot. Its labels and counts are independent of this research module.
+
+<details>
+<summary>Existing application and licensing</summary>
+
+From the repository root, run `sh start.sh` for the local application or `sh stop.sh` to stop it. See the [data loading guide](docs/demo-data.md) for source configuration. For the bundled static sample, use Node.js 22.12 or newer and run the following from the repository root.
 
 ```sh
 cd frontend
@@ -78,23 +101,6 @@ npm run build:site
 npm run preview:site
 ```
 
-Open the local URL printed by Vite. The terminal opens at `/`, the full map at `/map` and a vessel at `/v/9872901?tab=psc`. Serve `frontend/dist/site` with a fallback to `index.html` for deep links. The older `demo/` directory is a separate archived build.
-
-<details>
-<summary>Development setup with Docker Compose</summary>
-
-Run `sh start.sh` to start the frontend (`5173`), API (`8000`) and database (`5432`). The script creates `.env` from [.env.example](.env.example) if needed. Run `sh stop.sh` to stop the services.
-
-- Add `OCEANSX_API_KEY` to `.env` for vessel data. Follow the [data loading guide](docs/demo-data.md) to populate the map.
-- Import the [OpenSanctions maritime CSV](docs/sources/sanctions.md) for bulk screening.
-- Configure news feeds with `NEWS_RSS_URLS`. The AI brief is optional.
-
-The standard frontend imports `DEMO_MODE` from [api.ts](frontend/src/api.ts), which currently lacks that export. This can prevent the development UI from loading. The bundled demo runs independently.
+The repository has no formal software license. Third-party datasets remain subject to their providers’ terms.
 
 </details>
-
-[Architecture](docs/architecture.md) · [Data catalog](docs/data-catalog.md) · [Operations](docs/dev-console.md) · [Limitations](docs/known-limitations.md)
-
-## License
-
-Portfolio/demo project. Add a formal license before commercial reuse or public distribution.

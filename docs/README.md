@@ -1,6 +1,11 @@
-# SEAM Documentation
+# SEAM documentation
 
-This directory documents the current SEAM implementation and demo journey. The docs are organized so a reviewer can understand the product first, then inspect the data model, source integrations, operations workflow, and engineering guardrails.
+## Research framework
+
+- [Research protocol](research-methods.md) covers sampling, linkage rules, reproduction and limitations.
+- [Development plan](research-plan.md) records scope, acceptance criteria and future validation.
+
+The remaining sections document the separate application and its historical demonstration.
 
 ## Product And Journey
 
